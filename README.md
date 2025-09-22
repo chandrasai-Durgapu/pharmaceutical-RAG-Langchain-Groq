@@ -12,4 +12,7 @@ pharmaceutical-RAG-Langchain-Groq
 
  server folder added
 
+ updated server folder
+
+
  
