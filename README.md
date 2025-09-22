@@ -9,4 +9,7 @@ pharmaceutical-RAG-Langchain-Groq
 
  pip install -r requirements.txt
 
+
+ server folder added
+
  
