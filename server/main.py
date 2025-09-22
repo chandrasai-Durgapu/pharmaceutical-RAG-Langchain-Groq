@@ -51,7 +51,7 @@ if __name__ == "__main__":
     process_documents(pdf_paths)
 
     # Run a query
-    groq_api_key = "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"
+    groq_api_key = "--api key---"
     user_query = "What are the AI applications in drug discovery?"
     answer = run_query(user_query, groq_api_key)
     print("Answer:", answer)
