@@ -6,23 +6,19 @@ from server.database.chroma_db import db
 from server.process_documents import process_documents
 from server.prompt_template import prompt_template,output_parser
 import os
-
-
-
-
+from .config import GROQ_API_KEY
 
 
 # Helper function to format retrieved documents
 def format_docs(docs):
     return "\n\n".join(doc.page_content for doc in docs)
 
-
-def run_query(query, groq_api_key):
+def run_query(query):
     retriever = db.as_retriever(search_type="similarity", search_kwargs={"k": 5})
 
     llm = ChatGroq(
         model="llama-3.3-70b-versatile",
-        api_key=groq_api_key,
+        api_key=GROQ_API_KEY,   # always comes from .env via config.py
         temperature=1
     )
 
@@ -39,20 +35,12 @@ import glob
 
 project_root = os.getcwd()
 data_folder = os.path.join(project_root, "data")
-
 pdf_paths = glob.glob(os.path.join(data_folder, "*.pdf"))
 print("Found PDFs:", pdf_paths)
 
-
 if __name__ == "__main__":
-    # Optional: Process some PDF files first
-    
-    # pdf_paths = [".data/AI_in_Drug_Discovery.pdf", ".data/Vaccine_Development_Workflow.pdf"]
     process_documents(pdf_paths)
 
-    # Run a query
-    
     user_query = "What are the AI applications in drug discovery?"
-    answer = run_query(user_query, GROQ_API_KEY)
+    answer = run_query(user_query)
     print("Answer:", answer)
-

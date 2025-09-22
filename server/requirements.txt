@@ -6,3 +6,5 @@ langchain_text_splitters
 langchain-huggingface
 sentence-transformers
 PyPDF
+
+python-dotenv
